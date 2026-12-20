@@ -69,6 +69,18 @@ done
 python scripts/eval_val.py --tag E7e --model lstm --dropout 0.5
 ```
 
+Windows(PowerShell, cmd)에서는 반복문 대신 한 줄씩 실행합니다.
+
+```
+python scripts/p2_create_dataset.py --seed 42
+python scripts/p3_train_mlp.py --seed 42 --tag E7e --model lstm --dropout 0.5
+python scripts/p2_create_dataset.py --seed 43
+python scripts/p3_train_mlp.py --seed 43 --tag E7e --model lstm --dropout 0.5
+python scripts/p2_create_dataset.py --seed 44
+python scripts/p3_train_mlp.py --seed 44 --tag E7e --model lstm --dropout 0.5
+python scripts/eval_val.py --tag E7e --model lstm --dropout 0.5
+```
+
 베이스라인 E7b (MLP):
 
 ```bash
@@ -78,6 +90,8 @@ for s in 42 43 44; do
 done
 python scripts/eval_val.py --tag E7b --model mlp
 ```
+
+Windows에서는 위 E7e와 같은 방식으로 `--tag E7b --model mlp`를 넣어 시드마다 실행합니다. 사후 실험 E10은 p2에 `--pad`, p3에 `--tag E10 --model lstm --dropout 0.5`를 넣습니다.
 
 ### 3. 예측
 
