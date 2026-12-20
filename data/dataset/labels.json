@@ -1,0 +1,8 @@
+{
+  "BackToss": 0,
+  "Block": 1,
+  "Receive": 2,
+  "Serve": 3,
+  "Spike": 4,
+  "Toss": 5
+}
