@@ -12,7 +12,7 @@ MediaPipe Pose 3D 월드 좌표(33관절 × xyz)로 배구 동작 6개를 분류
 volleyball-motion-classifier/
 ├── scripts/
 │   ├── p1_create_raw_keypoints.py   영상 → 키포인트 (.npz)
-│   ├── p1_2_post_processing.py      과제 2 후처리·시각화 (분류에는 안 씀)
+│   ├── p1_2_post_processing.py      과제 2 후처리, 시각화 (분류에는 안 씀)
 │   ├── p2_create_dataset.py         창 자르기, 학습/검증 분할
 │   ├── p3_train_mlp.py              MLP / LSTM 학습
 │   ├── p4_predict.py                키포인트 파일 1개 예측
@@ -20,15 +20,15 @@ volleyball-motion-classifier/
 │   ├── eval_test.py                 테스트 평가 (1회)
 │   ├── analyze_test.py              테스트 실패 분석
 │   ├── make_figures.py              보고서 그림
-│   ├── make_test_figures.py         테스트 분석 그림 (각도별 정확도, 클립 길이·손 높이)
+│   ├── make_test_figures.py         테스트 분석 그림 (각도별 정확도, 클립 길이, 손 높이)
 │   └── demo_video.py                예측 라벨을 영상에 표시
 ├── data/
-│   ├── raw_keypoints/{Class}/       학습·검증 키포인트 (YouTube 클립)
+│   ├── raw_keypoints/{Class}/       학습, 검증 키포인트 (YouTube 클립)
 │   ├── test_keypoints/self/{Class}/ 테스트 키포인트 (직접 촬영 84클립)
 │   ├── demo_labels/                 데모 영상 정답 구간 CSV
 │   └── sources.csv                  클립 출처, 구간, 촬영 각도
 ├── checkpoints/                     학습된 모델 (best_{model}_{tag}_s{seed}.pth)
-├── results/                         검증·테스트 결과, 그림, 라벨 기준, 테스트 계획
+├── results/                         검증, 테스트 결과, 그림, 라벨 기준, 테스트 계획
 └── utils/viser_test.py              3D 포즈 뷰어
 ```
 
@@ -53,7 +53,7 @@ pip install -r requirements.txt
 키포인트는 `data/raw_keypoints/`, `data/test_keypoints/`에 이미 들어 있어서 이 단계는 건너뛰어도 됩니다. p2가 `data/raw_keypoints/`를 바로 읽습니다.
 
 - 영상에서 새로 뽑을 때: `python scripts/p1_create_raw_keypoints.py --only train` (테스트는 `--only test`)
-- `p1_2_post_processing.py`는 과제 2의 후처리·시각화 코드이고, 이 분류 파이프라인의 입력으로는 쓰지 않습니다.
+- `p1_2_post_processing.py`는 과제 2의 후처리, 시각화 코드이고, 이 분류 파이프라인의 입력으로는 쓰지 않습니다.
 
 ### 2. 데이터셋 만들기와 학습
 
@@ -126,7 +126,7 @@ python scripts/demo_video.py 영상.mp4 --labels 정답구간.csv --out results/
 
 ## 결과 요약
 
-검증: 3시드(42/43/44) 반복 홀드아웃, 클래스 안에서 사람·영상 단위 분할, 검증 비율 20%. 두 클래스에 나오는 사람(P10·P11·P15·P18·P37)은 클래스마다 따로 나뉘어, 검증 4/42클립(3시드 합)은 같은 사람이 다른 클래스로 학습에 있었습니다(보고서 2.1 한계).
+검증: 3시드(42/43/44) 반복 홀드아웃, 클래스 안에서 사람, 영상 단위 분할, 검증 비율 20%. 두 클래스에 나오는 사람(P10, P11, P15, P18, P37)은 클래스마다 따로 나뉘어, 검증 4/42클립(3시드 합)은 같은 사람이 다른 클래스로 학습에 있었습니다(보고서 2.1 한계).
 
 | 실험 | 모델 | 검증 클립 정확도 | 테스트 클립 정확도 (84클립) |
 |---|---|---|---|
