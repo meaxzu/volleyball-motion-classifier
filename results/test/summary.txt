@@ -1,0 +1,61 @@
+84 test clips in /Users/minju/ai_ml_3/AI_ML_UnityProject/AI_ML_Python_Final/final_project/data/test_keypoints/self
+E7b seed 42: clip acc 0.524 | class-mean acc 0.549
+E7b seed 43: clip acc 0.464 | class-mean acc 0.472
+E7b seed 44: clip acc 0.369 | class-mean acc 0.424
+E7b clip acc 0.452 ± 0.078 | class-mean acc 0.481 ± 0.063
+E7b by class (3 seeds pooled):
+  BackToss  0/36 = 0.000
+  Block     20/72 = 0.278
+  Receive   36/36 = 1.000
+  Serve     28/36 = 0.778
+  Spike     7/36 = 0.194
+  Toss      23/36 = 0.639
+E7b by view:
+  front  61/126 = 0.484
+  side   53/126 = 0.421
+E7b by outfit:
+  plain  53/126 = 0.421
+  jacket 61/126 = 0.484
+E7b Block by variant:
+  standing 17/36 = 0.472
+  step     3/36 = 0.083
+E7b most confused (true -> pred, clips over 3 seeds):
+  Block -> Serve: 23
+  BackToss -> Toss: 22
+  Spike -> Receive: 16
+  Block -> Spike: 15
+  Block -> Toss: 11
+  BackToss -> Spike: 9
+  Spike -> Serve: 8
+  Serve -> Spike: 8
+
+E7e seed 42: clip acc 0.381 | class-mean acc 0.438
+E7e seed 43: clip acc 0.393 | class-mean acc 0.458
+E7e seed 44: clip acc 0.476 | class-mean acc 0.465
+E7e clip acc 0.417 ± 0.052 | class-mean acc 0.454 ± 0.014
+E7e by class (3 seeds pooled):
+  BackToss  0/36 = 0.000
+  Block     14/72 = 0.194
+  Receive   36/36 = 1.000
+  Serve     28/36 = 0.778
+  Spike     14/36 = 0.389
+  Toss      13/36 = 0.361
+E7e by view:
+  front  56/126 = 0.444
+  side   49/126 = 0.389
+E7e by outfit:
+  plain  51/126 = 0.405
+  jacket 54/126 = 0.429
+E7e Block by variant:
+  standing 6/36 = 0.167
+  step     8/36 = 0.222
+E7e most confused (true -> pred, clips over 3 seeds):
+  Block -> Spike: 21
+  BackToss -> Block: 20
+  Spike -> Receive: 16
+  Block -> Serve: 15
+  Toss -> Block: 15
+  BackToss -> Toss: 13
+  Block -> Toss: 13
+  Serve -> Spike: 7
+

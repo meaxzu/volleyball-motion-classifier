@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+.vscode/
+backup_original/
+data/raw_videos/
+data/excluded/
+data/dataset/
+data/output/
+*.mp4
+*.mov
+_to_delete/
+data/processed/
+data/processed_test/

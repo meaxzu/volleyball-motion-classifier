@@ -1,0 +1,108 @@
+{
+  "BackToss": {
+    "train": [
+      "BackToss_yt_P11_V26_c01.npz",
+      "BackToss_yt_P93_V93_c01.npz",
+      "BackToss_yt_P23_V25_c01.npz",
+      "BackToss_yt_P27_V29_c01.npz",
+      "BackToss_yt_P22_V24_c01.npz",
+      "BackToss_yt_P26_V28_c01.npz",
+      "BackToss_yt_P31_V33_c01.npz",
+      "BackToss_yt_P21_V23_c01.npz",
+      "BackToss_yt_P30_V32_c01.npz"
+    ],
+    "val": [
+      "BackToss_yt_P28_V30_c01.npz",
+      "BackToss_yt_P29_V31_c01.npz"
+    ]
+  },
+  "Block": {
+    "train": [
+      "Block_yt_P43_V48_c01.npz",
+      "Block_yt_P57_V62_c01.npz",
+      "Block_yt_P57_V62_c02.npz",
+      "Block_yt_P46_V51_c01.npz",
+      "Block_yt_P95_V95_c01.npz",
+      "Block_yt_P47_V52_c01.npz",
+      "Block_yt_P45_V50_c01.npz",
+      "Block_yt_P58_V63_c01.npz",
+      "Block_yt_P42_V47_c01.npz",
+      "Block_yt_P39_V43_c01.npz",
+      "Block_yt_P39_V44_c01.npz",
+      "Block_yt_P40_V45_c01.npz"
+    ],
+    "val": [
+      "Block_yt_P44_V49_c01.npz",
+      "Block_yt_P59_V64_c01.npz",
+      "Block_yt_P41_V46_c01.npz"
+    ]
+  },
+  "Receive": {
+    "train": [
+      "Receive_yt_P20_V22_c01.npz",
+      "Receive_yt_P15_V16_c01.npz",
+      "Receive_yt_P12_V13_c01.npz",
+      "Receive_yt_P14_V15_c01.npz",
+      "Receive_yt_P18_V19_c01.npz",
+      "Receive_yt_P18_V20_c01.npz",
+      "Receive_yt_P19_V21_c01.npz",
+      "Receive_yt_P11_V12_c01.npz",
+      "Receive_yt_P11_V12_c02.npz"
+    ],
+    "val": [
+      "Receive_yt_P92_V92_c01.npz",
+      "Receive_yt_P10_V17_c01.npz"
+    ]
+  },
+  "Serve": {
+    "train": [
+      "Serve_yt_P02_V02_c01.npz",
+      "Serve_yt_P02_V02_c02.npz",
+      "Serve_yt_P07_V08_c01.npz",
+      "Serve_yt_P06_V07_c01.npz",
+      "Serve_yt_P01_V01_c01.npz",
+      "Serve_yt_P91_V91_c01.npz",
+      "Serve_yt_P10_V11_c01.npz",
+      "Serve_yt_P05_V06_c01.npz"
+    ],
+    "val": [
+      "Serve_yt_P08_V09_c01.npz",
+      "Serve_yt_P04_V05_c01.npz",
+      "Serve_yt_P04_V05_c02.npz"
+    ]
+  },
+  "Spike": {
+    "train": [
+      "Spike_yt_P54_V58_c01.npz",
+      "Spike_yt_P53_V57_c01.npz",
+      "Spike_yt_P48_V53_c01.npz",
+      "Spike_yt_P52_V56_c01.npz",
+      "Spike_yt_P56_V60_c01.npz",
+      "Spike_yt_P37_V61_c01.npz",
+      "Spike_yt_P55_V59_c01.npz",
+      "Spike_yt_P96_V96_c01.npz"
+    ],
+    "val": [
+      "Spike_yt_P51_V55_c01.npz",
+      "Spike_yt_P49_V54_c01.npz",
+      "Spike_yt_P50_V54_c01.npz"
+    ]
+  },
+  "Toss": {
+    "train": [
+      "Toss_yt_P38_V42_c01.npz",
+      "Toss_yt_P18_V36_c01.npz",
+      "Toss_yt_P32_V34_c01.npz",
+      "Toss_yt_P37_V40_c01.npz",
+      "Toss_yt_P94_V94_c01.npz",
+      "Toss_yt_P36_V39_c01.npz",
+      "Toss_yt_P34_V37_c01.npz",
+      "Toss_yt_P33_V35_c01.npz",
+      "Toss_yt_P33_V35_c02.npz"
+    ],
+    "val": [
+      "Toss_yt_P15_V41_c01.npz",
+      "Toss_yt_P35_V38_c01.npz"
+    ]
+  }
+}

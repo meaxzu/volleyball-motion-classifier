@@ -1,0 +1,24 @@
+E7e test analysis (84 clips x 3 seeds)
+clip decision            mean of seeds ± sd
+  all windows averaged (official)    0.417 ± 0.052
+  core window only (hands highest)   0.448 ± 0.086
+  most confident window              0.373 ± 0.079
+
+by class (3 seeds pooled): official / core window
+  BackToss  0/36  /  0/36
+  Block     14/72  /  29/72
+  Receive   36/36  /  26/36
+  Serve     28/36  /  26/36
+  Spike     14/36  /  16/36
+  Toss      13/36  /  16/36
+
+non-core windows: what the model predicts outside the action peak
+  BackToss  correct 1/156 | top: Block 62, Toss 49, Spike 26
+  Block     correct 41/321 | top: Spike 95, Serve 78, Toss 51
+  Receive   correct 179/198 | top: Receive 179, Spike 15, Serve 2
+  Serve     correct 160/249 | top: Serve 160, Spike 66, Receive 19
+  Spike     correct 70/198 | top: Receive 71, Spike 70, Block 38
+  Toss      correct 59/189 | top: Toss 59, Block 54, Spike 33
+
+window accuracy: core 0.448 (252) | other 0.389 (1311)
+mean windows per clip: 6.2
