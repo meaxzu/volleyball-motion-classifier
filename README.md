@@ -83,7 +83,9 @@ python scripts/eval_val.py --tag E7b --model mlp
 python scripts/p4_predict.py data/test_keypoints/self/Receive/Receive_self_front_jacket_01.npz
 ```
 
-기본 모델은 `checkpoints/best_lstm_E7e_s42.pth`입니다. `data/dataset/labels.json`이 필요하므로 2단계를 먼저 실행합니다.
+예측 결과를 출력한 뒤 3D 뷰어(http://localhost:8080)가 열리며, Ctrl+C로 종료합니다.
+
+기본 모델은 `checkpoints/best_lstm_E7e_s42.pth`입니다. 학습된 체크포인트와 `data/dataset/labels.json`이 저장소에 있어 p2 없이 바로 실행할 수 있습니다.
 
 ### 4. 테스트 평가와 분석
 
@@ -117,3 +119,4 @@ python scripts/demo_video.py 영상.mp4 --labels 정답구간.csv --out results/
 - 기각한 실험: E8 이동평균 0.756, E8b Savitzky-Golay 0.828(+0.022), E9 관절 속도 입력 0.812(+0.006)
 - 테스트(E7e, 3시드 합계): Receive 36/36, Serve 28/36, Spike 14/36, Toss 13/36, Block 14/72, BackToss 0/36
 - 테스트는 공 없이 직접 촬영한 영상이고 학습은 공이 있는 YouTube 클립이라, 검증에서 테스트로 성능이 크게 떨어졌습니다. 자세한 분석은 `results/test/`와 `results/test_protocol.md`에 있습니다.
+- git archive로 받은 복사본에서 p2 → p3(E7e 시드 42) → eval_test를 다시 실행해 위와 같은 테스트 결과를 확인했습니다(macOS, CPU).
