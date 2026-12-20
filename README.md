@@ -136,6 +136,6 @@ python scripts/demo_video.py 영상.mp4 --labels 정답구간.csv --out results/
 - 채택 기준: 직전 최선보다 검증 클립 정확도가 0.03 이상 높을 때만 채택
 - 기각한 실험: E8 이동평균 0.756, E8b Savitzky-Golay 0.828(+0.022), E9 관절 속도 입력 0.812(+0.006)
 - 테스트(E7e, 3시드 합계): Receive 36/36, Serve 28/36, Spike 14/36, Toss 13/36, Block 14/72, BackToss 0/36
-- 테스트는 공 없이 직접 촬영한 영상이고 학습은 공이 있는 YouTube 클립이라, 검증에서 테스트로 성능이 크게 떨어졌습니다. 자세한 분석은 `results/test/`와 `results/test_protocol.md`에 있습니다.
-- 사후 실험 E10 (테스트 1회 이후, 최종 모델 아님): 학습 클립 앞뒤에 1초 정지 구간을 붙여 학습하면 검증 0.736 ± 0.151로 떨어지지만 테스트는 0.480 ± 0.059로 오름. 재현: `p2_create_dataset.py --seed s --pad` → `p3_train_mlp.py --seed s --tag E10 --model lstm --dropout 0.5` (s = 42, 43, 44) → `eval_test.py --models E10 --out results/test_posthoc`
+- 테스트는 공 없이 직접 촬영한 영상이고 학습은 공이 있는 YouTube 클립인 데다, 클립을 자르는 기준(테스트는 앞뒤 1초 정지 포함)도 달라서 검증에서 테스트로 성능이 크게 떨어졌습니다. 자세한 분석은 `results/test/`와 `results/test_protocol.md`에 있습니다.
+- 사후 실험 E10 (테스트 1회 이후, 최종 모델 아님): 학습 클립 앞뒤에 1초 정지 구간을 붙여 학습하면 검증 0.736 ± 0.150으로 떨어지지만 테스트는 0.480 ± 0.059로 오름. 재현: `p2_create_dataset.py --seed s --pad` → `p3_train_mlp.py --seed s --tag E10 --model lstm --dropout 0.5` (s = 42, 43, 44) → `eval_test.py --models E10 --out results/test_posthoc`
 - git archive로 받은 복사본에서 p2 → p3(E7e 시드 42) → eval_test를 다시 실행해 위와 같은 테스트 결과를 확인했습니다(macOS, CPU).
