@@ -1,0 +1,23 @@
+file,cls,variant,outfit,view,source,start,end,note
+Spike_self_side_plain_01.mp4,Spike,,plain,side,IMG_4943.MOV,4.0,8.0,
+Spike_self_side_plain_02.mp4,Spike,,plain,side,IMG_4943.MOV,11.0,15.0,
+Spike_self_side_plain_03.mp4,Spike,,plain,side,IMG_4943.MOV,18.0,22.0,
+Serve_self_side_plain_01.mp4,Serve,,plain,side,IMG_4943.MOV,29.0,35.3,
+Serve_self_side_plain_02.mp4,Serve,,plain,side,IMG_4943.MOV,37.1,43.3,
+Serve_self_side_plain_03.mp4,Serve,,plain,side,IMG_4943.MOV,43.3,49.75,
+Toss_self_side_plain_01.mp4,Toss,,plain,side,IMG_4943.MOV,49.75,55.7,
+Toss_self_side_plain_02.mp4,Toss,,plain,side,IMG_4943.MOV,55.7,59.6,
+Toss_self_side_plain_03.mp4,Toss,,plain,side,IMG_4943.MOV,59.6,63.7,
+BackToss_self_side_plain_01.mp4,BackToss,,plain,side,IMG_4943.MOV,63.7,67.75,
+BackToss_self_side_plain_02.mp4,BackToss,,plain,side,IMG_4943.MOV,67.75,71.0,
+BackToss_self_side_plain_03.mp4,BackToss,,plain,side,IMG_4943.MOV,71.0,75.2,
+(제외, 파일 없음),Receive,,plain,side,IMG_4943.MOV,77.2,80.8,제외(결과 보기 전 2026-12-10): 준비 자세에서 무릎을 낮추지 않고 바로 시작해 리시브 기준(낮은 자세에서 두 팔을 모아 받음)에 애매함
+Receive_self_side_plain_01.mp4,Receive,,plain,side,IMG_4943.MOV,80.8,84.5,번호 변경: Receive_self_side_plain_02.mp4 -> Receive_self_side_plain_01.mp4
+Receive_self_side_plain_02.mp4,Receive,,plain,side,IMG_4943.MOV,84.5,88.65,번호 변경: Receive_self_side_plain_03.mp4 -> Receive_self_side_plain_02.mp4
+Receive_self_side_plain_03.mp4,Receive,,plain,side,IMG_4943.MOV,88.65,93.1,번호 변경: Receive_self_side_plain_04.mp4 -> Receive_self_side_plain_03.mp4
+Block_self_side_plain_01.mp4,Block,standing,plain,side,IMG_4943.MOV,96.6,99.9,
+Block_self_side_plain_02.mp4,Block,standing,plain,side,IMG_4943.MOV,99.9,103.1,
+Block_self_side_plain_03.mp4,Block,standing,plain,side,IMG_4943.MOV,103.1,106.4,
+Block_self_side_plain_04.mp4,Block,step,plain,side,IMG_4943.MOV,110.2,115.2,
+Block_self_side_plain_05.mp4,Block,step,plain,side,IMG_4943.MOV,115.2,120.4,
+Block_self_side_plain_06.mp4,Block,step,plain,side,IMG_4943.MOV,120.4,124.8,

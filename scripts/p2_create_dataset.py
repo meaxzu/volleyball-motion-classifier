@@ -19,6 +19,7 @@ TARGET_FPS = 30
 SMOOTH_WINDOW = 5
 SG_WINDOW = 9
 SG_POLY = 3
+PAD_FRAMES = 30
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 RESULT_DIR.mkdir(parents=True, exist_ok=True)
@@ -138,6 +139,10 @@ def velocity(motion):
     return np.diff(motion, axis=0, prepend=motion[:1]) * TARGET_FPS
 
 
+def pad_still(motion, n=PAD_FRAMES):
+    return np.concatenate([np.repeat(motion[:1], n, axis=0), motion, np.repeat(motion[-1:], n, axis=0)])
+
+
 def make_windows(motion, vel=False):
     sequences = create_sequences(motion)
     if vel:
@@ -177,7 +182,7 @@ def split_video_paths(paths, rng):
     return train, val
 
 
-def build_dataset(seed, align=False, mirror=False, root=False, mirror_sym=False, smooth=None, vel=False):
+def build_dataset(seed, align=False, mirror=False, root=False, mirror_sym=False, smooth=None, vel=False, pad=False):
     rng = np.random.default_rng(seed)
     split_record = {}
 
@@ -220,6 +225,8 @@ def build_dataset(seed, align=False, mirror=False, root=False, mirror_sym=False,
                 motion = load_raw_keypoints(path, root, smooth)
                 if align:
                     motion = align_body(motion)
+                if pad and split == "train":
+                    motion = pad_still(motion)
                 
                 # TODO (Optional):
                 # 1. Design custom input features from motion data
@@ -277,6 +284,7 @@ def build_dataset(seed, align=False, mirror=False, root=False, mirror_sym=False,
     print("Smooth: ", {"ma": f"moving average {SMOOTH_WINDOW}",
                        "sg": f"Savitzky-Golay {SG_WINDOW}, poly {SG_POLY}"}.get(smooth, False))
     print("Velocity:", vel)
+    print("Pad:    ", f"{PAD_FRAMES} still frames each side (train only)" if pad else False)
 
 
 if __name__ == "__main__":
@@ -288,5 +296,6 @@ if __name__ == "__main__":
     parser.add_argument("--mirror-sym", action="store_true")
     parser.add_argument("--smooth", choices=["ma", "sg"], default=None)
     parser.add_argument("--vel", action="store_true")
+    parser.add_argument("--pad", action="store_true")
     args = parser.parse_args()
-    build_dataset(args.seed, args.align, args.mirror, args.root, args.mirror_sym, args.smooth, args.vel)
+    build_dataset(args.seed, args.align, args.mirror, args.root, args.mirror_sym, args.smooth, args.vel, args.pad)

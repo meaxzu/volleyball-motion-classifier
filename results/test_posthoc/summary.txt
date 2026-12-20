@@ -1,0 +1,31 @@
+84 test clips in /Users/minju/ai_ml_3/AI_ML_UnityProject/AI_ML_Python_Final/final_project/data/test_keypoints/self
+E10 seed 42: clip acc 0.440 | class-mean acc 0.451
+E10 seed 43: clip acc 0.452 | class-mean acc 0.507
+E10 seed 44: clip acc 0.548 | class-mean acc 0.576
+E10 clip acc 0.480 ± 0.059 | class-mean acc 0.512 ± 0.063
+E10 by class (3 seeds pooled):
+  BackToss  0/36 = 0.000
+  Block     21/72 = 0.292
+  Receive   36/36 = 1.000
+  Serve     34/36 = 0.944
+  Spike     18/36 = 0.500
+  Toss      12/36 = 0.333
+E10 by view:
+  front  52/126 = 0.413
+  side   69/126 = 0.548
+E10 by outfit:
+  plain  59/126 = 0.468
+  jacket 62/126 = 0.492
+E10 Block by variant:
+  standing 18/36 = 0.500
+  step     3/36 = 0.083
+E10 most confused (true -> pred, clips over 3 seeds):
+  Block -> Toss: 25
+  BackToss -> Block: 14
+  Block -> Spike: 14
+  Toss -> Block: 14
+  BackToss -> Toss: 14
+  Spike -> Block: 11
+  BackToss -> Spike: 8
+  Block -> Serve: 8
+

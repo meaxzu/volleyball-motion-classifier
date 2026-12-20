@@ -22,6 +22,7 @@ OUT_DIR = ROOT / "results" / "test"
 MODELS = [
     ("E7b", "mlp", False, 0.0, None),
     ("E7e", "lstm", False, 0.5, None),
+    ("E10", "lstm", False, 0.5, None),
 ]
 SEEDS = [42, 43, 44]
 
@@ -63,9 +64,12 @@ def ratio(rows):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dir", default=str(ROOT / "data" / "test_keypoints" / "self"))
+    parser.add_argument("--models", nargs="+", default=["E7b", "E7e"])
+    parser.add_argument("--out", default=str(OUT_DIR))
     args = parser.parse_args()
     test_dir = Path(args.dir)
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     with open(DATA_DIR / "labels.json", encoding="utf-8") as f:
         labels = json.load(f)
@@ -75,7 +79,7 @@ def main():
     lines = [f"{len(clips)} test clips in {test_dir}"]
 
     rows = []
-    for tag, name, align, dropout, smooth in MODELS:
+    for tag, name, align, dropout, smooth in [m for m in MODELS if m[0] in args.models]:
         clip_accs, class_means, win_true, win_pred = [], [], [], []
         for seed in SEEDS:
             model = load_model(tag, name, dropout, seed, len(labels))
@@ -122,18 +126,18 @@ def main():
         lines.append("")
 
         save_confusion([labels[r["cls"]] for r in sub], [labels[r["pred"]] for r in sub], names,
-                       f"{tag} test clips (seeds {SEEDS})", OUT_DIR / f"{tag}_test_confusion_clip.png")
+                       f"{tag} test clips (seeds {SEEDS})", out_dir / f"{tag}_test_confusion_clip.png")
         save_confusion(win_true, win_pred, names, f"{tag} test windows (seeds {SEEDS})",
-                       OUT_DIR / f"{tag}_test_confusion_window.png")
+                       out_dir / f"{tag}_test_confusion_window.png")
 
-    with open(OUT_DIR / "test_predictions.csv", "w", newline="", encoding="utf-8") as f:
+    with open(out_dir / "test_predictions.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows)
 
     text = "\n".join(lines)
     print(text)
-    (OUT_DIR / "summary.txt").write_text(text + "\n", encoding="utf-8")
+    (out_dir / "summary.txt").write_text(text + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
