@@ -9,7 +9,7 @@ MediaPipe Pose 3D 월드 좌표(33관절 × xyz)로 배구 동작 6개를 분류
 ## 폴더 구조
 
 ```
-final_project/
+volleyball-motion-classifier/
 ├── scripts/
 │   ├── p1_create_raw_keypoints.py   영상 → 키포인트 (.npz)
 │   ├── p1_2_post_processing.py      과제 2 후처리·시각화 (분류에는 안 씀)
@@ -46,7 +46,7 @@ pip install -r requirements.txt
 
 ## 다시 실행하는 순서
 
-모든 명령은 `final_project/`에서 실행합니다.
+모든 명령은 저장소 루트(README.md가 있는 폴더)에서 실행합니다. GitHub에서 ZIP으로 받으면 폴더 이름은 `volleyball-motion-classifier-main`입니다.
 
 ### 1. 키포인트 (p1, p1_2)
 

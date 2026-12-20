@@ -1,4 +1,4 @@
-84 test clips in /Users/minju/ai_ml_3/AI_ML_UnityProject/AI_ML_Python_Final/final_project/data/test_keypoints/self
+84 test clips in data/test_keypoints/self
 E7b seed 42: clip acc 0.524 | class-mean acc 0.549
 E7b seed 43: clip acc 0.464 | class-mean acc 0.472
 E7b seed 44: clip acc 0.369 | class-mean acc 0.424

@@ -76,7 +76,8 @@ def main():
     names = [n for n, _ in sorted(labels.items(), key=lambda kv: kv[1])]
 
     clips = [(cls, p) for cls in names for p in sorted((test_dir / cls).glob("*.npz"))]
-    lines = [f"{len(clips)} test clips in {test_dir}"]
+    shown = test_dir.resolve().relative_to(ROOT) if test_dir.resolve().is_relative_to(ROOT) else test_dir
+    lines = [f"{len(clips)} test clips in {shown}"]
 
     rows = []
     for tag, name, align, dropout, smooth in [m for m in MODELS if m[0] in args.models]:
